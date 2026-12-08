@@ -26,15 +26,11 @@ as an enum, so the assistant sees the allowed values.
 
 ## Design choices
 
-- **Money is stored as integer paise, never floats**, so totals are exact (a test adds `10.10` three times and expects exactly `30.30`).
-- **Validation errors reach the assistant.** Expected input mistakes (negative amount, bad date, unknown category) are
-  returned as readable tool errors so the model can correct itself and retry. Any other exception is treated as a bug:
-  its text stays in the server log and is not sent to the client.
-- **Read-only mode:** `EXPENSE_READONLY=1` removes `add_expense` entirely (the tool is not registered, rather than refusing at call time).
-- **Audit log:** one line per tool call (tool name and arguments, not returned data) on stderr. On stdio, stdout is reserved for the protocol.
-- **Plain CSV storage** you can open in Excel. Notes that start with `=`, `+`, `-` or `@` are prefixed with `'` on disk, so a spreadsheet shows them as text instead of running them as a formula (a test covers this). Quotes, commas and SQL-looking text are stored as plain data.
-- **Thread-safe store.** The SDK runs sync tools in worker threads, so writes are serialised with a lock; a test runs 8 threads x 25 inserts and expects exactly 200 rows. (An earlier SQLite version of this project crashed on threads, found by the end-to-end tests.)
-- **Fixed default database location** (`~/.expense-mcp/expenses.csv`), because AI apps launch servers from arbitrary folders.
+- **Exact money:** amounts are stored as integer paise, never floats.
+- **Clear errors:** bad input (negative amount, bad date, unknown category) returns a readable message, so the model can fix its call and retry.
+- **Read-only mode:** `EXPENSE_READONLY=1` removes `add_expense` entirely.
+- **Audit log:** one stderr line per tool call (tool and arguments).
+- **CSV storage:** plain file you can open in Excel; notes starting with `=`, `+`, `-` or `@` are escaped so a spreadsheet won't run them as formulas.
 
 ## Run it
 
@@ -67,27 +63,14 @@ paths to your Python and database file, then restart the client.
 ## Tests
 
 ```bash
-python -m pytest -q        # 55 tests, no network and no API keys
+python -m pytest -q        # 55 tests, no network or API keys; CI runs on Linux and Windows
 ```
 
-They cover input validation, exact money arithmetic, filtering and ordering, special characters and spreadsheet formulas, persistence, thread safety, and
-three levels of server behaviour: an in-process MCP client, read-only mode, and a **real `python -m expense_mcp`
-subprocess over stdio** (the way desktop clients launch it).
-
-## What was and was not verified
-
-- All 55 tests pass on Linux (Python 3.10) and on Windows 10 (Python 3.13).
-- The MCP Inspector connects on both, over stdio, and lists the three tools.
-- Verified with the official MCP Python client (in-process and over stdio) and the Inspector's CLI mode.
-- The Claude Desktop config follows the documented format but is not covered by automated tests.
-- Not measured: how often a given AI model picks the right tool for a question. That needs an LLM and a question set; it is not part of this repo.
+Covers validation, money arithmetic, filtering, persistence, thread safety, and the server end to end, including a real `python -m expense_mcp` process over stdio.
 
 ## Limitations
 
-- Single user, local CSV file, no authentication. Every read re-reads the whole file, which is fine for personal-scale data (thousands of rows) but not for large ones. Two separate server processes writing the same file at once are not coordinated. Do not expose it over a network as is.
-- No update or delete tools, on purpose, to keep the write surface small.
-- Currency is fixed to INR; categories are a fixed list.
-- Sample data is invented.
+Single-user, local CSV file, no authentication. No update or delete tools, on purpose.
 
 ## License
 
