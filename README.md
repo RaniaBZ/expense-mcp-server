@@ -63,10 +63,22 @@ paths to your Python and database file, then restart the client.
 ## Tests
 
 ```bash
-python -m pytest -q        # 55 tests, no network or API keys; CI runs on Linux and Windows
+python -m pytest -q        # 82 tests, no network or API keys; CI runs on Linux and Windows
 ```
 
-Covers validation, money arithmetic, filtering, persistence, thread safety, and the server end to end, including a real `python -m expense_mcp` process over stdio.
+Covers validation, money arithmetic, filtering, persistence, thread safety, and the server end to end, including a real `python -m expense_mcp` process over stdio and a launch from the example client config. It also tests the tool-selection evaluation harness below with scripted fake models.
+
+## Tool-selection evaluation
+
+Does a real model pick the right tool with the right arguments? `eval/questions.jsonl` has 25 natural questions
+(reads, writes, questions that need no tool, and one that must be rejected). Each runs against a freshly seeded copy of
+the server with the tools exposed exactly as a host would.
+
+```bash
+pip install -e ".[eval]"
+export OPENAI_API_KEY=...        # set in your own shell
+python eval/tool_selection.py --model gpt-4.1-mini --out eval/results/tool_selection_gpt-4.1-mini.json
+```
 
 ## Limitations
 

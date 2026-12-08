@@ -101,3 +101,28 @@ def test_real_stdio_subprocess(tmp_path):
             assert not r.is_error and payload(r)["amount"] == 99.5
 
     run(go())
+
+
+def test_example_client_config_launches_a_working_server(tmp_path):
+    """Reads examples/claude_desktop_config.json, fills in the two placeholder paths, and starts the server
+    exactly as that file says (command, args, env), the way an MCP host does."""
+    cfg_path = os.path.join(os.path.dirname(__file__), "..", "examples", "claude_desktop_config.json")
+    entry = json.load(open(cfg_path, encoding="utf-8"))["mcpServers"]["expenses"]
+    assert set(entry) >= {"command", "args", "env"}
+
+    data_file = str(tmp_path / "from_config.csv")
+    command = entry["command"].replace("/FULL/PATH/TO/python", sys.executable)
+    env = {k: v.replace("/FULL/PATH/TO/expenses.csv", data_file) for k, v in entry["env"].items()}
+    src = os.path.join(os.path.dirname(__file__), "..", "src")
+    env = {**os.environ, **env, "PYTHONPATH": src + os.pathsep + os.environ.get("PYTHONPATH", "")}
+
+    async def go():
+        params = StdioServerParameters(command=command, args=entry["args"], env=env)
+        async with Client(params) as c:
+            names = {t.name for t in (await c.list_tools()).tools}
+            assert names == {"add_expense", "list_expenses", "total_by_category"}
+            r = await c.call_tool("add_expense", {"amount": 10, "category": "food", "date": "2026-01-02"})
+            assert not r.is_error
+
+    run(go())
+    assert os.path.exists(data_file)  # the EXPENSE_FILE from the config was honoured

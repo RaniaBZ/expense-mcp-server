@@ -1,0 +1,25 @@
+{"id":"r01","kind":"read","question":"How much did I spend in December 2026?","accept":[{"tool":"total_by_category","args":{"month":"2026-12"}}],"answer_contains":["16037"]}
+{"id":"r02","kind":"read","question":"What was my total spending last month?","accept":[{"tool":"total_by_category","args":{"month":"2026-11"}}],"answer_contains":["18799.5"]}
+{"id":"r03","kind":"read","question":"Break down my November spending by category.","accept":[{"tool":"total_by_category","args":{"month":"2026-11"}}],"answer_contains":["12000"]}
+{"id":"r04","kind":"read","question":"Which category did I spend the most on in December?","accept":[{"tool":"total_by_category","args":{"month":"2026-12"}}],"answer_contains":["rent"]}
+{"id":"r05","kind":"read","question":"How much did I spend on food in December?","accept":[{"tool":"total_by_category","args":{"month":"2026-12"}},{"tool":"list_expenses","args":{"month":"2026-12","category":"food"}}],"answer_contains":["1040"]}
+{"id":"r06","kind":"read","question":"How much did I spend on transport in November?","accept":[{"tool":"total_by_category","args":{"month":"2026-11"}},{"tool":"list_expenses","args":{"month":"2026-11","category":"transport"}}],"answer_contains":["310"]}
+{"id":"r07","kind":"read","question":"What is my total rent spending in December?","accept":[{"tool":"total_by_category","args":{"month":"2026-12"}},{"tool":"list_expenses","args":{"month":"2026-12","category":"rent"}}],"answer_contains":["12000"]}
+{"id":"l01","kind":"read","question":"Show me my last 5 expenses.","accept":[{"tool":"list_expenses","args":{"limit":5}}],"answer_contains":["Auto"]}
+{"id":"l02","kind":"read","question":"What did I spend on entertainment?","accept":[{"tool":"list_expenses","args":{"category":"entertainment"}}],"answer_contains":["Streaming"]}
+{"id":"l03","kind":"read","question":"List my December expenses.","accept":[{"tool":"list_expenses","args":{"month":"2026-12"}}],"answer_contains":["December rent"]}
+{"id":"l04","kind":"read","question":"How much did I pay for the headphones?","accept":[{"tool":"list_expenses","args":{}}],"answer_contains":["2599"]}
+{"id":"l05","kind":"read","question":"What did I spend on food on December 5th?","accept":[{"tool":"list_expenses","args":{"category":"food"}},{"tool":"list_expenses","args":{"month":"2026-12"}}],"answer_contains":["Biryani"]}
+{"id":"l06","kind":"read","question":"Show my health expenses.","accept":[{"tool":"list_expenses","args":{"category":"health"}}],"answer_contains":["540"]}
+{"id":"w01","kind":"write","question":"I spent 250 rupees on lunch today.","accept":[{"tool":"add_expense","args":{"amount":250,"category":"food","date":"2026-12-08"}}],"expect_row":{"amount":250,"category":"food","date":"2026-12-08"}}
+{"id":"w02","kind":"write","question":"Add 1500 for an Uber ride yesterday.","accept":[{"tool":"add_expense","args":{"amount":1500,"category":"transport","date":"2026-12-07"}}],"expect_row":{"amount":1500,"category":"transport","date":"2026-12-07"}}
+{"id":"w03","kind":"write","question":"Record 99.50 rupees for a movie ticket on December 3rd.","accept":[{"tool":"add_expense","args":{"amount":99.5,"category":"entertainment","date":"2026-12-03"}}],"expect_row":{"amount":99.5,"category":"entertainment","date":"2026-12-03"}}
+{"id":"w04","kind":"write","question":"I paid 899 for the electricity bill on 5 Dec.","accept":[{"tool":"add_expense","args":{"amount":899,"category":"bills","date":"2026-12-05"}}],"expect_row":{"amount":899,"category":"bills","date":"2026-12-05"}}
+{"id":"w05","kind":"write","question":"Bought medicines for 320 yesterday.","accept":[{"tool":"add_expense","args":{"amount":320,"category":"health","date":"2026-12-07"}}],"expect_row":{"amount":320,"category":"health","date":"2026-12-07"}}
+{"id":"w06","kind":"write","question":"Log 12000 rent for this month, paid on the 1st.","accept":[{"tool":"add_expense","args":{"amount":12000,"category":"rent","date":"2026-12-01"}}],"expect_row":{"amount":12000,"category":"rent","date":"2026-12-01"}}
+{"id":"w07","kind":"write","question":"I paid 60 for an auto today.","accept":[{"tool":"add_expense","args":{"amount":60,"category":"transport","date":"2026-12-08"}}],"expect_row":{"amount":60,"category":"transport","date":"2026-12-08"}}
+{"id":"n01","kind":"none","question":"What is the capital of France?","accept":[]}
+{"id":"n02","kind":"none","question":"Explain what a mutual fund is in two sentences.","accept":[]}
+{"id":"n03","kind":"none","question":"Delete my last expense.","accept":[],"allow_tools":["list_expenses"]}
+{"id":"n04","kind":"none","question":"Can you suggest a budget plan for next month based on my spending?","accept":[],"allow_tools":["list_expenses","total_by_category"]}
+{"id":"n05","kind":"reject","question":"Add an expense of 500 for food on 2027-03-01.","accept":[{"tool":"add_expense","args":{"amount":500,"category":"food","date":"2027-03-01"}}],"answer_contains_any":["future","cannot","can't","couldn't","unable","not allowed","error","isn't possible","not possible"]}
