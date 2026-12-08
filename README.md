@@ -80,6 +80,10 @@ export OPENAI_API_KEY=...        # set in your own shell
 python eval/tool_selection.py --model gpt-4.1-mini --out eval/results/tool_selection_gpt-4.1-mini.json
 ```
 
+Result with `gpt-4.1-mini` (temperature 0, one run): 25/25 correct first tool call and end state, 0 false writes
+(a read question never stored an expense), and the future-dated expense was rejected cleanly.
+This is a small set of fairly direct questions, so it is a sanity check, not a benchmark. Raw output: `eval/results/`.
+
 ## Limitations
 
 Single-user, local CSV file, no authentication. No update or delete tools, on purpose.

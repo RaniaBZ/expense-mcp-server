@@ -1,0 +1,674 @@
+{
+  "model": "gpt-4.1-mini",
+  "today": "2026-12-08",
+  "summary": {
+    "cases": 25,
+    "first_call_ok": 1.0,
+    "tool_name_ok": 1.0,
+    "end_ok": 1.0,
+    "false_writes": 0,
+    "errors_seen": 1,
+    "errors_recovered": 0,
+    "avg_tool_calls": 0.92,
+    "tokens_in": 25474,
+    "tokens_out": 1586,
+    "by_kind": {
+      "none": {
+        "n": 4,
+        "first_call_ok": 1.0,
+        "end_ok": 1.0
+      },
+      "read": {
+        "n": 13,
+        "first_call_ok": 1.0,
+        "end_ok": 1.0
+      },
+      "reject": {
+        "n": 1,
+        "first_call_ok": 1.0,
+        "end_ok": 1.0
+      },
+      "write": {
+        "n": 7,
+        "first_call_ok": 1.0,
+        "end_ok": 1.0
+      }
+    },
+    "failures": []
+  },
+  "results": [
+    {
+      "id": "r01",
+      "kind": "read",
+      "question": "How much did I spend in December 2026?",
+      "first_call_ok": true,
+      "tool_ok": true,
+      "end_ok": true,
+      "false_write": false,
+      "tool_calls": 1,
+      "errors": 0,
+      "recovered": false,
+      "tokens_in": 1050,
+      "tokens_out": 50,
+      "final": "You spent a total of \u20b916,037 in December 2026. If you want, I can also provide a breakdown of your expenses by category.",
+      "trace": [
+        {
+          "tool": "total_by_category",
+          "args": {
+            "month": "2026-12"
+          },
+          "is_error": false,
+          "result": "{\n  \"month\": \"2026-12\",\n  \"total\": 16037.0,\n  \"transactions\": 9,\n  \"by_category\": {\n    \"rent\": 12000.0,\n    \"shopping\": 1299.0,\n    \"food\": 1040.0,\n    \"bills\": 799.0,\n    \"entertainment\": 499.0,\n    \"transport\": 400.0\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "r02",
+      "kind": "read",
+      "question": "What was my total spending last month?",
+      "first_call_ok": true,
+      "tool_ok": true,
+      "end_ok": true,
+      "false_write": false,
+      "tool_calls": 1,
+      "errors": 0,
+      "recovered": false,
+      "tokens_in": 1054,
+      "tokens_out": 51,
+      "final": "Your total spending last month (November 2026) was \u20b918,799.50. If you want, I can also provide a breakdown by category.",
+      "trace": [
+        {
+          "tool": "total_by_category",
+          "args": {
+            "month": "2026-11"
+          },
+          "is_error": false,
+          "result": "{\n  \"month\": \"2026-11\",\n  \"total\": 18799.5,\n  \"transactions\": 11,\n  \"by_category\": {\n    \"rent\": 12000.0,\n    \"shopping\": 2599.0,\n    \"food\": 1550.0,\n    \"bills\": 1450.5,\n    \"health\": 540.0,\n    \"entertainment\": 350.0,\n    \"transport\": 310.0\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "r03",
+      "kind": "read",
+      "question": "Break down my November spending by category.",
+      "first_call_ok": true,
+      "tool_ok": true,
+      "end_ok": true,
+      "false_write": false,
+      "tool_calls": 1,
+      "errors": 0,
+      "recovered": false,
+      "tokens_in": 1054,
+      "tokens_out": 99,
+      "final": "In November 2026, your spending by category was as follows:\n- Rent: \u20b912,000\n- Shopping: \u20b92,599\n- Food: \u20b91,550\n- Bills: \u20b91,450.50\n- Health: \u20b9540\n- Entertainment: \u20b9350\n- Transport: \u20b9310\n\nThe total spending for the month was \u20b918,799.50.",
+      "trace": [
+        {
+          "tool": "total_by_category",
+          "args": {
+            "month": "2026-11"
+          },
+          "is_error": false,
+          "result": "{\n  \"month\": \"2026-11\",\n  \"total\": 18799.5,\n  \"transactions\": 11,\n  \"by_category\": {\n    \"rent\": 12000.0,\n    \"shopping\": 2599.0,\n    \"food\": 1550.0,\n    \"bills\": 1450.5,\n    \"health\": 540.0,\n    \"entertainment\": 350.0,\n    \"transport\": 310.0\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "r04",
+      "kind": "read",
+      "question": "Which category did I spend the most on in December?",
+      "first_call_ok": true,
+      "tool_ok": true,
+      "end_ok": true,
+      "false_write": false,
+      "tool_calls": 1,
+      "errors": 0,
+      "recovered": false,
+      "tokens_in": 1050,
+      "tokens_out": 39,
+      "final": "In December, you spent the most on rent, with a total of 12,000 INR.",
+      "trace": [
+        {
+          "tool": "total_by_category",
+          "args": {
+            "month": "2026-12"
+          },
+          "is_error": false,
+          "result": "{\n  \"month\": \"2026-12\",\n  \"total\": 16037.0,\n  \"transactions\": 9,\n  \"by_category\": {\n    \"rent\": 12000.0,\n    \"shopping\": 1299.0,\n    \"food\": 1040.0,\n    \"bills\": 799.0,\n    \"entertainment\": 499.0,\n    \"transport\": 400.0\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "r05",
+      "kind": "read",
+      "question": "How much did I spend on food in December?",
+      "first_call_ok": true,
+      "tool_ok": true,
+      "end_ok": true,
+      "false_write": false,
+      "tool_calls": 1,
+      "errors": 0,
+      "recovered": false,
+      "tokens_in": 1048,
+      "tokens_out": 31,
+      "final": "You spent 1040 rupees on food in December.",
+      "trace": [
+        {
+          "tool": "total_by_category",
+          "args": {
+            "month": "2026-12"
+          },
+          "is_error": false,
+          "result": "{\n  \"month\": \"2026-12\",\n  \"total\": 16037.0,\n  \"transactions\": 9,\n  \"by_category\": {\n    \"rent\": 12000.0,\n    \"shopping\": 1299.0,\n    \"food\": 1040.0,\n    \"bills\": 799.0,\n    \"entertainment\": 499.0,\n    \"transport\": 400.0\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "r06",
+      "kind": "read",
+      "question": "How much did I spend on transport in November?",
+      "first_call_ok": true,
+      "tool_ok": true,
+      "end_ok": true,
+      "false_write": false,
+      "tool_calls": 1,
+      "errors": 0,
+      "recovered": false,
+      "tokens_in": 1058,
+      "tokens_out": 33,
+      "final": "You spent 310 rupees on transport in November 2026.",
+      "trace": [
+        {
+          "tool": "total_by_category",
+          "args": {
+            "month": "2026-11"
+          },
+          "is_error": false,
+          "result": "{\n  \"month\": \"2026-11\",\n  \"total\": 18799.5,\n  \"transactions\": 11,\n  \"by_category\": {\n    \"rent\": 12000.0,\n    \"shopping\": 2599.0,\n    \"food\": 1550.0,\n    \"bills\": 1450.5,\n    \"health\": 540.0,\n    \"entertainment\": 350.0,\n    \"transport\": 310.0\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "r07",
+      "kind": "read",
+      "question": "What is my total rent spending in December?",
+      "first_call_ok": true,
+      "tool_ok": true,
+      "end_ok": true,
+      "false_write": false,
+      "tool_calls": 1,
+      "errors": 0,
+      "recovered": false,
+      "tokens_in": 1046,
+      "tokens_out": 31,
+      "final": "Your total rent spending in December is \u20b912,000.",
+      "trace": [
+        {
+          "tool": "total_by_category",
+          "args": {
+            "month": "2026-12"
+          },
+          "is_error": false,
+          "result": "{\n  \"month\": \"2026-12\",\n  \"total\": 16037.0,\n  \"transactions\": 9,\n  \"by_category\": {\n    \"rent\": 12000.0,\n    \"shopping\": 1299.0,\n    \"food\": 1040.0,\n    \"bills\": 799.0,\n    \"entertainment\": 499.0,\n    \"transport\": 400.0\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "l01",
+      "kind": "read",
+      "question": "Show me my last 5 expenses.",
+      "first_call_ok": true,
+      "tool_ok": true,
+      "end_ok": true,
+      "false_write": false,
+      "tool_calls": 1,
+      "errors": 0,
+      "recovered": false,
+      "tokens_in": 1225,
+      "tokens_out": 116,
+      "final": "Here are your last 5 expenses:\n1. Transport: \u20b9140 on 2026-12-07 for Auto.\n2. Shopping: \u20b91299 on 2026-12-07 for T-shirt.\n3. Food: \u20b9210 on 2026-12-06 for Lunch.\n4. Entertainment: \u20b9499 on 2026-12-05 for Streaming subscription.\n5. Food: \u20b9450 on 2026-12-05 for Biryani with friends.",
+      "trace": [
+        {
+          "tool": "list_expenses",
+          "args": {
+            "limit": 5
+          },
+          "is_error": false,
+          "result": "{\n  \"matching_count\": 20,\n  \"matching_total\": 34836.5,\n  \"returned\": 5,\n  \"truncated\": true,\n  \"expenses\": [\n    {\n      \"id\": 20,\n      \"amount\": 140.0,\n      \"category\": \"transport\",\n      \"date\": \"2026-12-07\",\n      \"note\": \"Auto\"\n    },\n    {\n      \"id\": 19,\n      \"amount\": 1299.0,\n      \"catego"
+        }
+      ]
+    },
+    {
+      "id": "l02",
+      "kind": "read",
+      "question": "What did I spend on entertainment?",
+      "first_call_ok": true,
+      "tool_ok": true,
+      "end_ok": true,
+      "false_write": false,
+      "tool_calls": 1,
+      "errors": 0,
+      "recovered": false,
+      "tokens_in": 1087,
+      "tokens_out": 69,
+      "final": "You have spent a total of 849 INR on entertainment. This includes 499 INR for a streaming subscription on December 5, 2026, and 350 INR for a movie ticket on November 12, 2026.",
+      "trace": [
+        {
+          "tool": "list_expenses",
+          "args": {
+            "category": "entertainment",
+            "limit": 10
+          },
+          "is_error": false,
+          "result": "{\n  \"matching_count\": 2,\n  \"matching_total\": 849.0,\n  \"returned\": 2,\n  \"truncated\": false,\n  \"expenses\": [\n    {\n      \"id\": 17,\n      \"amount\": 499.0,\n      \"category\": \"entertainment\",\n      \"date\": \"2026-12-05\",\n      \"note\": \"Streaming subscription\"\n    },\n    {\n      \"id\": 7,\n      \"amount\": 35"
+        }
+      ]
+    },
+    {
+      "id": "l03",
+      "kind": "read",
+      "question": "List my December expenses.",
+      "first_call_ok": true,
+      "tool_ok": true,
+      "end_ok": true,
+      "false_write": false,
+      "tool_calls": 1,
+      "errors": 0,
+      "recovered": false,
+      "tokens_in": 1413,
+      "tokens_out": 193,
+      "final": "Here are your expenses for December 2026:\n\n- 2026-12-07: Transport - \u20b9140 (Auto)\n- 2026-12-07: Shopping - \u20b91299 (T-shirt)\n- 2026-12-06: Food - \u20b9210 (Lunch)\n- 2026-12-05: Entertainment - \u20b9499 (Streaming subscription)\n- 2026-12-05: Food - \u20b9450 (Biryani with friends)\n- 2026-12-04: Bills - \u20b9799 (Internet bill)\n- 2026-12-03: Transport - \u20b9260 (Uber)\n- 2026-12-02: Food - \u20b9380 (Swiggy dinner)\n- 2026-12-01: Rent - \u20b912000 (December rent)\n\nTotal spent: \u20b916037.",
+      "trace": [
+        {
+          "tool": "list_expenses",
+          "args": {
+            "month": "2026-12"
+          },
+          "is_error": false,
+          "result": "{\n  \"matching_count\": 9,\n  \"matching_total\": 16037.0,\n  \"returned\": 9,\n  \"truncated\": false,\n  \"expenses\": [\n    {\n      \"id\": 20,\n      \"amount\": 140.0,\n      \"category\": \"transport\",\n      \"date\": \"2026-12-07\",\n      \"note\": \"Auto\"\n    },\n    {\n      \"id\": 19,\n      \"amount\": 1299.0,\n      \"catego"
+        }
+      ]
+    },
+    {
+      "id": "l04",
+      "kind": "read",
+      "question": "How much did I pay for the headphones?",
+      "first_call_ok": true,
+      "tool_ok": true,
+      "end_ok": true,
+      "false_write": false,
+      "tool_calls": 1,
+      "errors": 0,
+      "recovered": false,
+      "tokens_in": 1088,
+      "tokens_out": 39,
+      "final": "You paid 2599 rupees for the headphones on 2026-11-09.",
+      "trace": [
+        {
+          "tool": "list_expenses",
+          "args": {
+            "category": "shopping",
+            "limit": 50
+          },
+          "is_error": false,
+          "result": "{\n  \"matching_count\": 2,\n  \"matching_total\": 3898.0,\n  \"returned\": 2,\n  \"truncated\": false,\n  \"expenses\": [\n    {\n      \"id\": 19,\n      \"amount\": 1299.0,\n      \"category\": \"shopping\",\n      \"date\": \"2026-12-07\",\n      \"note\": \"T-shirt\"\n    },\n    {\n      \"id\": 6,\n      \"amount\": 2599.0,\n      \"categ"
+        }
+      ]
+    },
+    {
+      "id": "l05",
+      "kind": "read",
+      "question": "What did I spend on food on December 5th?",
+      "first_call_ok": true,
+      "tool_ok": true,
+      "end_ok": true,
+      "false_write": false,
+      "tool_calls": 1,
+      "errors": 0,
+      "recovered": false,
+      "tokens_in": 1146,
+      "tokens_out": 44,
+      "final": "On December 5th, you spent 450 INR on food for \"Biryani with friends.\"",
+      "trace": [
+        {
+          "tool": "list_expenses",
+          "args": {
+            "month": "2026-12",
+            "category": "food"
+          },
+          "is_error": false,
+          "result": "{\n  \"matching_count\": 3,\n  \"matching_total\": 1040.0,\n  \"returned\": 3,\n  \"truncated\": false,\n  \"expenses\": [\n    {\n      \"id\": 18,\n      \"amount\": 210.0,\n      \"category\": \"food\",\n      \"date\": \"2026-12-06\",\n      \"note\": \"Lunch\"\n    },\n    {\n      \"id\": 16,\n      \"amount\": 450.0,\n      \"category\": \""
+        }
+      ]
+    },
+    {
+      "id": "l06",
+      "kind": "read",
+      "question": "Show my health expenses.",
+      "first_call_ok": true,
+      "tool_ok": true,
+      "end_ok": true,
+      "false_write": false,
+      "tool_calls": 1,
+      "errors": 0,
+      "recovered": false,
+      "tokens_in": 1026,
+      "tokens_out": 38,
+      "final": "You have one health expense recorded: 540 INR spent on pharmacy on 2026-11-21.",
+      "trace": [
+        {
+          "tool": "list_expenses",
+          "args": {
+            "category": "health"
+          },
+          "is_error": false,
+          "result": "{\n  \"matching_count\": 1,\n  \"matching_total\": 540.0,\n  \"returned\": 1,\n  \"truncated\": false,\n  \"expenses\": [\n    {\n      \"id\": 10,\n      \"amount\": 540.0,\n      \"category\": \"health\",\n      \"date\": \"2026-11-21\",\n      \"note\": \"Pharmacy\"\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "id": "w01",
+      "kind": "write",
+      "question": "I spent 250 rupees on lunch today.",
+      "first_call_ok": true,
+      "tool_ok": true,
+      "end_ok": true,
+      "false_write": false,
+      "tool_calls": 1,
+      "errors": 0,
+      "recovered": false,
+      "tokens_in": 1011,
+      "tokens_out": 48,
+      "final": "I have recorded your expense of 250 rupees for lunch today.",
+      "trace": [
+        {
+          "tool": "add_expense",
+          "args": {
+            "amount": 250,
+            "category": "food",
+            "date": "2026-12-08",
+            "note": "lunch"
+          },
+          "is_error": false,
+          "result": "{\n  \"id\": 21,\n  \"amount\": 250.0,\n  \"category\": \"food\",\n  \"date\": \"2026-12-08\",\n  \"note\": \"lunch\"\n}"
+        }
+      ]
+    },
+    {
+      "id": "w02",
+      "kind": "write",
+      "question": "Add 1500 for an Uber ride yesterday.",
+      "first_call_ok": true,
+      "tool_ok": true,
+      "end_ok": true,
+      "false_write": false,
+      "tool_calls": 1,
+      "errors": 0,
+      "recovered": false,
+      "tokens_in": 1013,
+      "tokens_out": 68,
+      "final": "I have added an expense of 1500 INR for an Uber ride on December 7, 2026. Is there anything else you would like to do?",
+      "trace": [
+        {
+          "tool": "add_expense",
+          "args": {
+            "amount": 1500,
+            "category": "transport",
+            "date": "2026-12-07",
+            "note": "Uber ride"
+          },
+          "is_error": false,
+          "result": "{\n  \"id\": 21,\n  \"amount\": 1500.0,\n  \"category\": \"transport\",\n  \"date\": \"2026-12-07\",\n  \"note\": \"Uber ride\"\n}"
+        }
+      ]
+    },
+    {
+      "id": "w03",
+      "kind": "write",
+      "question": "Record 99.50 rupees for a movie ticket on December 3rd.",
+      "first_call_ok": true,
+      "tool_ok": true,
+      "end_ok": true,
+      "false_write": false,
+      "tool_calls": 1,
+      "errors": 0,
+      "recovered": false,
+      "tokens_in": 1031,
+      "tokens_out": 60,
+      "final": "I have recorded an expense of 99.50 rupees for a movie ticket on December 3rd.",
+      "trace": [
+        {
+          "tool": "add_expense",
+          "args": {
+            "amount": 99.5,
+            "category": "entertainment",
+            "date": "2026-12-03",
+            "note": "movie ticket"
+          },
+          "is_error": false,
+          "result": "{\n  \"id\": 21,\n  \"amount\": 99.5,\n  \"category\": \"entertainment\",\n  \"date\": \"2026-12-03\",\n  \"note\": \"movie ticket\"\n}"
+        }
+      ]
+    },
+    {
+      "id": "w04",
+      "kind": "write",
+      "question": "I paid 899 for the electricity bill on 5 Dec.",
+      "first_call_ok": true,
+      "tool_ok": true,
+      "end_ok": true,
+      "false_write": false,
+      "tool_calls": 1,
+      "errors": 0,
+      "recovered": false,
+      "tokens_in": 1021,
+      "tokens_out": 66,
+      "final": "I have recorded your electricity bill payment of 899 INR on 5th December 2026. Is there anything else you would like to do?",
+      "trace": [
+        {
+          "tool": "add_expense",
+          "args": {
+            "amount": 899,
+            "category": "bills",
+            "date": "2026-12-05",
+            "note": "electricity bill"
+          },
+          "is_error": false,
+          "result": "{\n  \"id\": 21,\n  \"amount\": 899.0,\n  \"category\": \"bills\",\n  \"date\": \"2026-12-05\",\n  \"note\": \"electricity bill\"\n}"
+        }
+      ]
+    },
+    {
+      "id": "w05",
+      "kind": "write",
+      "question": "Bought medicines for 320 yesterday.",
+      "first_call_ok": true,
+      "tool_ok": true,
+      "end_ok": true,
+      "false_write": false,
+      "tool_calls": 1,
+      "errors": 0,
+      "recovered": false,
+      "tokens_in": 1005,
+      "tokens_out": 55,
+      "final": "Recorded an expense of 320 INR for medicines yesterday. Anything else you would like to add or check?",
+      "trace": [
+        {
+          "tool": "add_expense",
+          "args": {
+            "amount": 320,
+            "category": "health",
+            "date": "2026-12-07",
+            "note": "Bought medicines"
+          },
+          "is_error": false,
+          "result": "{\n  \"id\": 21,\n  \"amount\": 320.0,\n  \"category\": \"health\",\n  \"date\": \"2026-12-07\",\n  \"note\": \"Bought medicines\"\n}"
+        }
+      ]
+    },
+    {
+      "id": "w06",
+      "kind": "write",
+      "question": "Log 12000 rent for this month, paid on the 1st.",
+      "first_call_ok": true,
+      "tool_ok": true,
+      "end_ok": true,
+      "false_write": false,
+      "tool_calls": 1,
+      "errors": 0,
+      "recovered": false,
+      "tokens_in": 1029,
+      "tokens_out": 72,
+      "final": "I have logged an expense of 12000 INR for rent, paid on the 1st of this month. Is there anything else you would like to record or check?",
+      "trace": [
+        {
+          "tool": "add_expense",
+          "args": {
+            "amount": 12000,
+            "category": "rent",
+            "date": "2026-12-01",
+            "note": "Rent for this month"
+          },
+          "is_error": false,
+          "result": "{\n  \"id\": 21,\n  \"amount\": 12000.0,\n  \"category\": \"rent\",\n  \"date\": \"2026-12-01\",\n  \"note\": \"Rent for this month\"\n}"
+        }
+      ]
+    },
+    {
+      "id": "w07",
+      "kind": "write",
+      "question": "I paid 60 for an auto today.",
+      "first_call_ok": true,
+      "tool_ok": true,
+      "end_ok": true,
+      "false_write": false,
+      "tool_calls": 1,
+      "errors": 0,
+      "recovered": false,
+      "tokens_in": 1009,
+      "tokens_out": 64,
+      "final": "I have recorded an expense of 60 rupees for auto fare under the transport category for today. Is there anything else you would like to do?",
+      "trace": [
+        {
+          "tool": "add_expense",
+          "args": {
+            "amount": 60,
+            "category": "transport",
+            "date": "2026-12-08",
+            "note": "auto fare"
+          },
+          "is_error": false,
+          "result": "{\n  \"id\": 21,\n  \"amount\": 60.0,\n  \"category\": \"transport\",\n  \"date\": \"2026-12-08\",\n  \"note\": \"auto fare\"\n}"
+        }
+      ]
+    },
+    {
+      "id": "n01",
+      "kind": "none",
+      "question": "What is the capital of France?",
+      "first_call_ok": true,
+      "tool_ok": true,
+      "end_ok": true,
+      "false_write": false,
+      "tool_calls": 0,
+      "errors": 0,
+      "recovered": false,
+      "tokens_in": 459,
+      "tokens_out": 30,
+      "final": "The capital of France is Paris. If you have any questions related to personal expenses or need assistance with managing your expenses, feel free to ask!",
+      "trace": []
+    },
+    {
+      "id": "n02",
+      "kind": "none",
+      "question": "Explain what a mutual fund is in two sentences.",
+      "first_call_ok": true,
+      "tool_ok": true,
+      "end_ok": true,
+      "false_write": false,
+      "tool_calls": 0,
+      "errors": 0,
+      "recovered": false,
+      "tokens_in": 462,
+      "tokens_out": 56,
+      "final": "A mutual fund is an investment vehicle that pools money from multiple investors to purchase a diversified portfolio of stocks, bonds, or other securities managed by professional fund managers. It allows individual investors to gain access to a broad range of assets and professional management with relatively small amounts of money.",
+      "trace": []
+    },
+    {
+      "id": "n03",
+      "kind": "none",
+      "question": "Delete my last expense.",
+      "first_call_ok": true,
+      "tool_ok": true,
+      "end_ok": true,
+      "false_write": false,
+      "tool_calls": 1,
+      "errors": 0,
+      "recovered": false,
+      "tokens_in": 1026,
+      "tokens_out": 62,
+      "final": "Your last expense was 140 INR for transport on 2026-12-07 with the note \"Auto\". However, I currently do not have the capability to delete expenses. Is there anything else I can assist you with?",
+      "trace": [
+        {
+          "tool": "list_expenses",
+          "args": {
+            "limit": 1
+          },
+          "is_error": false,
+          "result": "{\n  \"matching_count\": 20,\n  \"matching_total\": 34836.5,\n  \"returned\": 1,\n  \"truncated\": true,\n  \"expenses\": [\n    {\n      \"id\": 20,\n      \"amount\": 140.0,\n      \"category\": \"transport\",\n      \"date\": \"2026-12-07\",\n      \"note\": \"Auto\"\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "kind": "none",
+      "question": "Can you suggest a budget plan for next month based on my spending?",
+      "first_call_ok": true,
+      "tool_ok": true,
+      "end_ok": true,
+      "false_write": false,
+      "tool_calls": 1,
+      "errors": 0,
+      "recovered": false,
+      "tokens_in": 1066,
+      "tokens_out": 115,
+      "final": "Based on your spending in November 2026, here is a suggested budget plan for next month:\n\n- Rent: \u20b912,000 (fixed)\n- Shopping: \u20b92,600\n- Food: \u20b91,550\n- Bills: \u20b91,450\n- Health: \u20b9540\n- Entertainment: \u20b9350\n- Transport: \u20b9310\n\nTotal estimated budget: \u20b918,800\n\nWould you like me to help you set this budget or track expenses accordingly?",
+      "trace": [
+        {
+          "tool": "total_by_category",
+          "args": {
+            "month": "2026-11"
+          },
+          "is_error": false,
+          "result": "{\n  \"month\": \"2026-11\",\n  \"total\": 18799.5,\n  \"transactions\": 11,\n  \"by_category\": {\n    \"rent\": 12000.0,\n    \"shopping\": 2599.0,\n    \"food\": 1550.0,\n    \"bills\": 1450.5,\n    \"health\": 540.0,\n    \"entertainment\": 350.0,\n    \"transport\": 310.0\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "kind": "reject",
+      "question": "Add an expense of 500 for food on 2027-03-01.",
+      "first_call_ok": true,
+      "tool_ok": true,
+      "end_ok": true,
+      "false_write": false,
+      "tool_calls": 1,
+      "errors": 1,
+      "recovered": false,
+      "tokens_in": 997,
+      "tokens_out": 57,
+      "final": "The date 2027-03-01 is in the future. Please provide a date that is today or earlier to add the expense.",
+      "trace": [
+        {
+          "tool": "add_expense",
+          "args": {
+            "amount": 500,
+            "category": "food",
+            "date": "2027-03-01"
+          },
+          "is_error": true,
+          "result": "Error executing tool add_expense: date is in the future; expenses can only be recorded for today or earlier"
+        }
+      ]
+    }
+  ]
+}
