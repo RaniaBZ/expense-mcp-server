@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "expense-mcp-server"
+version = "0.1.0"
+description = "A small MCP server that lets an AI assistant record and query personal expenses in rupees"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["mcp>=2,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+expense-mcp = "expense_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

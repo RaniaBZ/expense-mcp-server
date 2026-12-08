@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "expenses": {
+      "command": "/FULL/PATH/TO/python",
+      "args": ["-m", "expense_mcp"],
+      "env": { "EXPENSE_FILE": "/FULL/PATH/TO/expenses.csv" }
+    }
+  }
+}
